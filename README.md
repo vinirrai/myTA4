@@ -1,3 +1,160 @@
+# MyAI4 — Modular RAG Teaching Assistant for MBA 742
+
+MyAI4 is a **modular, production-oriented retrieval-augmented generation (RAG) teaching assistant** built to support **MBA 742: Data Science & Artificial Intelligence in Business (Spring 2026)**.  
+It represents a **clean break from earlier MyTA/MyAI iterations**, with a focus on correctness, traceability, maintainability, and extensibility.
+
+The system is designed to answer course-related questions using **slides, notebooks, syllabi, and structured course materials**, while providing **consistent citations and transparent retrieval behavior**.
+
+---
+
+## Why MyAI4 Exists
+
+Earlier versions of the teaching assistant proved the concept but revealed limitations as scope expanded:
+
+- ingestion logic was tightly coupled  
+- chunking strategies varied across data types  
+- citation reliability degraded as sources increased  
+- debugging Pinecone contents was difficult  
+- experimentation required manual, error-prone steps  
+
+**MyAI4 addresses these issues by redesigning the system from the ground up.**
+
+---
+
+## Key Differences from Earlier Versions (MyTA / MyAI1–3)
+
+### 1. Fully Modular Ingestion Pipeline
+MyAI4 separates ingestion into **clear, explicit stages**:
+
+- source loading  
+- preprocessing & normalization  
+- chunking  
+- embedding  
+- validation  
+- upsert  
+
+Each stage is independently testable and replaceable.
+
+Earlier versions bundled multiple steps together, making debugging and iteration difficult.
+
+---
+
+### 2. Structured, Consistent Chunking
+All content types (slides, PDFs, notebooks, text) now follow a **uniform chunking contract**:
+
+- predictable chunk sizes  
+- stable ordering  
+- explicit metadata  
+- deterministic IDs  
+
+This eliminates silent retrieval failures and inconsistent citation behavior seen in earlier versions.
+
+---
+
+### 3. Strong Metadata & Citation Discipline
+Every chunk in MyAI4 carries structured metadata such as:
+
+- `source_name`  
+- `source_type`  
+- `chunk_type`  
+- `order`  
+- `course`  
+- `term`  
+
+This enables:
+- reliable citation generation  
+- selective deletion or re-ingestion  
+- controlled retrieval scopes (e.g., slides only, syllabus only)  
+
+Earlier versions relied on implicit or inconsistent metadata.
+
+---
+
+### 4. Pinecone as a Transparent, Debuggable Store
+MyAI4 treats Pinecone as a **first-class system component**, not a black box.
+
+Improvements include:
+- predictable namespaces  
+- explicit deletion workflows  
+- validation before upsert  
+- easier inspection and rollback  
+
+This makes experimentation safer and production usage more realistic.
+
+---
+
+### 5. Clear Separation of Responsibilities
+MyAI4 enforces separation between:
+
+- ingestion logic  
+- retrieval logic  
+- prompt construction  
+- generation  
+- evaluation  
+
+This separation allows:
+- easier model swapping  
+- cleaner experiments  
+- future multi-model or fallback strategies  
+
+---
+
+### 6. Designed for Scale and Longevity
+MyAI4 is built with the assumption that:
+
+- course content will grow  
+- multiple semesters may coexist  
+- new data sources will be added  
+- evaluation and audits will matter  
+
+Earlier versions were optimized for rapid iteration; MyAI4 is optimized for **correctness and durability**.
+
+---
+
+## What Changed Technically (Summary)
+
+- Refactored ingestion into explicit stages  
+- Introduced consistent chunk schemas  
+- Enforced strict metadata conventions  
+- Improved Pinecone lifecycle management  
+- Simplified debugging and re-ingestion  
+- Removed legacy assumptions tied to earlier prototypes  
+
+---
+
+## Current Capabilities
+
+- Retrieval-augmented QA over course materials  
+- Slide-aware and document-aware retrieval  
+- Source-grounded responses with citations  
+- Modular ingestion and deletion workflows  
+- Clean repository structure for iteration and research  
+
+---
+
+## Google Colab (Coming Soon)
+
+A **Google Colab notebook** will be added shortly to support:
+
+- end-to-end ingestion demos  
+- Pinecone inspection and cleanup  
+- controlled experiments with chunking strategies  
+- quick testing without local setup  
+
+The Colab notebook will allow instructors and collaborators to:
+- reproduce ingestion steps  
+- validate embeddings  
+- experiment safely before deployment  
+
+📌 **Status:** Upload in progress — link will be added here once finalized.
+
+---
+
+## Status
+
+This repository represents an **active, standalone iteration** of the teaching assistant.  
+It is no longer a fork and is intended to evolve independently going forward.
+------------------------------------------------------------------------------------------------
 # MyAI3
 
 A customizable AI chatbot assistant built with Next.js, featuring web search capabilities, vector database integration, and content moderation. This repository provides a complete foundation for deploying your own AI assistant with minimal technical knowledge required.
